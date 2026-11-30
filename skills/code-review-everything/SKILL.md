@@ -32,21 +32,21 @@ Find the project's standards sources: `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md
 
 Pick the lenses from the table: every "always" lens, plus each conditional lens whose paths appear in the changed-file list.
 
-| Lens | Agent | Runs when | Hunts for |
-|---|---|---|---|
-| **Spec** | sonnet | a spec exists | Requirements missing or partial; behaviour nobody asked for; requirements implemented wrongly. Quotes the spec line. |
-| **Standards** | sonnet | always | Breaches of the project's standards sources (cite the file and rule), plus the **smell baseline** below. Skips what lint, the type checker or other tooling already enforces. |
-| **Breaker** | sonnet, one per ~800 changed lines | always | Reviews as an attacker: concrete inputs and states that fail. Empty, null, huge or malformed input; races and double submits; the process killed mid-write; network loss and partial writes; concurrent edits; garbage or missing output from external services or models. |
-| **Cross-file** | sonnet | 2+ files changed | Reads the whole diff at once: broken caller/callee contracts, a changed type or schema with a stale user, mismatched serialization or storage formats, ordering between layers. |
-| **Tests and docs** | sonnet | always | For each changed test, how it would still pass with the code broken: vacuous assertions, mocks that hide the bug, a path never reached. Risky new logic with no test. Docs the code now contradicts. |
-| **Design** | sonnet | always | Whether the change sits in the right module per the architecture doc (or, without one, the existing layout): business logic in a view, a lower layer importing a higher one, a new dependency direction, a second home for an existing concept. |
-| **Simplicity** | sonnet | always | Lines the change does not need: an existing helper it could reuse (name the helper), speculative options or abstraction, dead code it adds, names or flow a reader has to decode. |
-| **Performance** | sonnet | always | Slow paths: queries in loops or without an index, repeated expensive calls, blocking work on a UI or request thread, re-renders from unstable props, unbounded lists, memory or payloads. |
-| **Privacy and security** | opus | always | See **Privacy and security brief** below. |
-| **UI and accessibility** | sonnet | UI files (components, screens, pages, styles, templates) | Breaches of the project's UI or design-system doc if one exists, plus: missing accessible labels, text that clips at large font sizes, motion with no reduced-motion equivalent, focus and reading order, contrast, copy that pressures the user or claims a state that is not true. |
-| **Native** | sonnet | `android/**`, `ios/**`, native modules, build plugins, app config, a native dependency in the package manifest | Read-only: native-build and device risks (permissions, manifest or entitlement changes, ABI and version mismatches, platform-only behaviour), and the exact device check each one needs. |
+| Lens | Runs when | Hunts for |
+|---|---|---|
+| **Spec** | a spec exists | Requirements missing or partial; behaviour nobody asked for; requirements implemented wrongly. Quotes the spec line. |
+| **Standards** | always | Breaches of the project's standards sources (cite the file and rule), plus the **smell baseline** below. Skips what lint, the type checker or other tooling already enforces. |
+| **Breaker** | always, one hunter per ~800 changed lines | Reviews as an attacker: concrete inputs and states that fail. Empty, null, huge or malformed input; races and double submits; the process killed mid-write; network loss and partial writes; concurrent edits; garbage or missing output from external services or models. |
+| **Cross-file** | 2+ files changed | Reads the whole diff at once: broken caller/callee contracts, a changed type or schema with a stale user, mismatched serialization or storage formats, ordering between layers. |
+| **Tests and docs** | always | For each changed test, how it would still pass with the code broken: vacuous assertions, mocks that hide the bug, a path never reached. Risky new logic with no test. Docs the code now contradicts. |
+| **Design** | always | Whether the change sits in the right module per the architecture doc (or, without one, the existing layout): business logic in a view, a lower layer importing a higher one, a new dependency direction, a second home for an existing concept. |
+| **Simplicity** | always | Lines the change does not need: an existing helper it could reuse (name the helper), speculative options or abstraction, dead code it adds, names or flow a reader has to decode. |
+| **Performance** | always | Slow paths: queries in loops or without an index, repeated expensive calls, blocking work on a UI or request thread, re-renders from unstable props, unbounded lists, memory or payloads. |
+| **Privacy and security** | always | See **Privacy and security brief** below. |
+| **UI and accessibility** | UI files (components, screens, pages, styles, templates) | Breaches of the project's UI or design-system doc if one exists, plus: missing accessible labels, text that clips at large font sizes, motion with no reduced-motion equivalent, focus and reading order, contrast, copy that pressures the user or claims a state that is not true. |
+| **Native** | `android/**`, `ios/**`, native modules, build plugins, app config, a native dependency in the package manifest | Read-only: native-build and device risks (permissions, manifest or entitlement changes, ABI and version mismatches, platform-only behaviour), and the exact device check each one needs. |
 
-**Project specialists.** If the repo defines its own reviewer agents (`.claude/agents/*.md`) whose description covers changed paths, run each matching one as an extra lens with its own brief, and prefer it over the generic lens it overlaps (for example a project privacy reviewer replaces the generic Privacy and security lens).
+**Project specialists.** If the repo defines its own reviewer agents (for example `.claude/agents/*.md`) whose description covers changed paths, run each matching one as an extra lens with its own brief, and prefer it over the generic lens it overlaps (for example a project privacy reviewer replaces the generic Privacy and security lens).
 
 Give auth, payments, storage, crypto, sync and migration files their own Breaker batch, so the riskiest code gets a full hunter.
 
@@ -94,7 +94,7 @@ Collapse findings that name the same defect (same file, line within ~5), keeping
 
 ## 5. Verify
 
-One validator (sonnet) per file that has findings, at most 4 running at once. Each gets that file's findings and the diff command, and tries to **disprove** each one:
+One validator per file that has findings, at most 4 running at once. Each gets that file's findings and the diff command, and tries to **disprove** each one:
 
 - Read the cited code, its callers and callees.
 - Check guards, types, tests, and whether a documented decision already settles it: the project's instructions files, `docs/`, ADRs.
