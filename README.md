@@ -16,6 +16,13 @@ As a plugin (all skills, updates through `/plugin`), inside Claude Code:
 /plugin install gup-abhi-skills --marketplace gup-abhi/skills
 ```
 
+Where `/plugin` isn't available (for example the VS Code extension), use the CLI from any terminal:
+
+```bash
+claude plugin marketplace add gup-abhi/skills
+claude plugin install gup-abhi-skills@gup-abhi
+```
+
 Skills then run as `/gup-abhi-skills:<skill-name>`, for example `/gup-abhi-skills:code-review-everything`.
 
 Or by hand: clone once, then link the skills you want into your personal skills folder:
