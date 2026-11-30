@@ -24,3 +24,7 @@ To use a skill in one project only, link it into that project's `.claude/skills/
 1. Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter. Extra files the skill needs go in the same folder.
 2. Keep it standalone: no references to other skills, project-specific agents, files or branches.
 3. Add a row to the table above.
+
+## License
+
+[MIT](LICENSE)
