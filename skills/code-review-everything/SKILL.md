@@ -94,7 +94,7 @@ Collapse findings that name the same defect (same file, line within ~5), keeping
 
 ## 5. Verify
 
-One validator per file that has findings, at most 4 running at once. Each gets that file's findings and the diff command, and tries to **disprove** each one:
+This step always runs, even when every finding is low severity or looks obvious: you do not verify findings yourself. One validator per file that has findings, at most 4 running at once. Each gets that file's findings and the diff command, and tries to **disprove** each one:
 
 - Read the cited code, its callers and callees.
 - Check guards, types, tests, and whether a documented decision already settles it: the project's instructions files, `docs/`, ADRs.
