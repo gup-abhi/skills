@@ -6,7 +6,7 @@ Standalone [Claude Code](https://claude.com/claude-code) skills. Each skill work
 
 | Skill | What it does |
 |---|---|
-| [code-review-everything](skills/code-review-everything/SKILL.md) | Reviews a diff or PR through every lens at once (spec, standards, breaker, cross-file, tests, design, simplicity, performance, privacy and security, UI, native), one subagent per lens, then verifies each finding and returns one list. |
+| [code-review-everything](skills/code-review-everything/SKILL.md) | Reviews a diff or PR through every lens the change needs (spec, standards, breaker, cross-file, tests, design, simplicity, performance, privacy and security, UI, native), one subagent per lens picked from the diff, then verifies each finding and returns one list. |
 
 ## Install
 
