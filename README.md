@@ -10,7 +10,15 @@ Standalone [Claude Code](https://claude.com/claude-code) skills. Each skill work
 
 ## Install
 
-Clone once, then link the skills you want into your personal skills folder:
+As a plugin (all skills, updates through `/plugin`), inside Claude Code:
+
+```
+/plugin install gup-abhi-skills --marketplace gup-abhi/skills
+```
+
+Skills then run as `/gup-abhi-skills:<skill-name>`, for example `/gup-abhi-skills:code-review-everything`.
+
+Or by hand: clone once, then link the skills you want into your personal skills folder:
 
 ```bash
 git clone https://github.com/gup-abhi/skills.git ~/skills
@@ -24,6 +32,7 @@ To use a skill in one project only, link it into that project's `.claude/skills/
 1. Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter. Extra files the skill needs go in the same folder.
 2. Keep it standalone: no references to other skills, project-specific agents, files or branches.
 3. Add a row to the table above.
+4. Bump `version` in `.claude-plugin/plugin.json` so plugin users get the update.
 
 ## License
 
