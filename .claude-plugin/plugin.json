@@ -1,6 +1,6 @@
 {
   "name": "gup-abhi-skills",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Standalone Claude Code skills, starting with code-review-everything.",
   "author": {
     "name": "Abhishek",

@@ -50,7 +50,9 @@ Read the diff, then pick the lenses from the table: each lens whose "Runs when" 
 
 Give auth, payments, storage, crypto, sync and migration files their own Breaker batch, so the riskiest code gets a full hunter.
 
-Done when you have told the user the roster: each lens picked with the signal from the diff that picked it, each lens skipped with the reason, and the hunter count.
+**Small diff.** When fewer than ~100 lines of code changed (not counting docs, comments or config), one hunter carries every picked lens instead of one hunter per lens. Extra agents add cost but little coverage on a change that size. Step 5 still runs in full.
+
+Done when you have told the user the roster: each lens picked with the signal from the diff that picked it, each lens skipped with the reason, and the hunter count (one, for a small diff).
 
 ### Smell baseline (Standards lens)
 
@@ -75,7 +77,7 @@ Work read-only. Trace concrete data flows; do not rely on naming. Check that sec
 
 ## 3. Hunt
 
-Spawn every hunter in one message. Each prompt carries the diff command, the commit list, the changed-file list, the spec path if any, the standards, architecture and UI doc paths its lens uses, its lens row (and the smell baseline or privacy brief, pasted in full, for those lenses), and this brief:
+Spawn every hunter in one message. A small-diff hunter gets every picked lens's row and brief, works through them one at a time, and returns one result object per lens. Each prompt carries the diff command, the commit list, the changed-file list, the spec path if any, the standards, architecture and UI doc paths its lens uses, its lens row (and the smell baseline or privacy brief, pasted in full, for those lenses), and this brief:
 
 - Stay in your lens; the other lenses have their own hunters.
 - Read beyond the diff: callers, callees, tests and the docs your lens names.
@@ -98,7 +100,8 @@ This step always runs, even when every finding is low severity or looks obvious:
 
 - Read the cited code, its callers and callees.
 - Check guards, types, tests, and whether a documented decision already settles it: the project's instructions files, `docs/`, ADRs.
-- Return per finding `{id, verdict: CONFIRMED | REJECTED | UNCERTAIN, evidence, severity}`, with evidence as `file:line` plus reasoning. A finding that contradicts a documented decision is REJECTED, citing the decision.
+- Return per finding `{id, verdict: CONFIRMED | REJECTED | UNCERTAIN, evidence, severity, settle_test?}`, with evidence as `file:line` plus reasoning. A finding that contradicts a documented decision is REJECTED, citing the decision.
+- For an UNCERTAIN finding, reading the code did not decide it, so name the test that would: `settle_test` gives the test file, a Given/When/Then, and the result that would confirm the finding and the result that would reject it. Do not write or run the test.
 
 Done when every merged finding has a verdict.
 
@@ -107,7 +110,7 @@ Done when every merged finding has a verdict.
 One consolidated list, in this order:
 
 1. **Confirmed findings**, most severe first: `file:line`, lens or lenses, summary, evidence, smallest fix.
-2. **Uncertain findings**, labelled unverified.
+2. **Uncertain findings**, labelled unverified, each with its settle test. Whoever acts on one writes and runs that test first, and the result decides it.
 3. **Rejected**: one line each with the reason, so the user can overrule.
 4. **Coverage**: lenses run, skipped and failed; files skipped with reasons; counts of reported, confirmed, rejected and uncertain.
 5. **Outside this skill**: running the test suite and other automated gates, any device or manual check the Native or UI lens named, and a second opinion from a different model.
