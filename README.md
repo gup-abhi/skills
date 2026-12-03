@@ -16,6 +16,7 @@ Standalone [Claude Code](https://claude.com/claude-code) skills and mods. Each o
 | Mod | What it does |
 |---|---|
 | [terse](mods/terse/hooks/register.ts) | Adds a telegraphic-reply rule to every prompt: no full sentences, fragments and symbols, at most ~5 lines. |
+| [compact-at-200k](mods/compact-at-200k/hooks/register.ts) | Shows a context meter in the status line and runs `/compact` once the context holds 200k tokens. It acts between turns, so a long turn can pass 200k before it compacts. |
 
 ## Install
 
@@ -24,6 +25,7 @@ Inside Claude Code:
 ```
 /plugin install gup-abhi-skills --marketplace gup-abhi/skills-and-mods
 /plugin install terse --marketplace gup-abhi/skills-and-mods
+/plugin install compact-at-200k --marketplace gup-abhi/skills-and-mods
 ```
 
 Where `/plugin` isn't available (for example the VS Code extension), use the CLI from any terminal:
@@ -32,6 +34,7 @@ Where `/plugin` isn't available (for example the VS Code extension), use the CLI
 claude plugin marketplace add gup-abhi/skills-and-mods
 claude plugin install gup-abhi-skills@gup-abhi
 claude plugin install terse@gup-abhi
+claude plugin install compact-at-200k@gup-abhi
 ```
 
 Skills then run as `/gup-abhi-skills:<skill-name>`, for example `/gup-abhi-skills:code-review-everything`.
