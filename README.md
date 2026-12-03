@@ -1,6 +1,9 @@
-# skills
+# skills-and-mods
 
-Standalone [Claude Code](https://claude.com/claude-code) skills. Each skill works in any repo and depends on nothing outside its own folder.
+Standalone [Claude Code](https://claude.com/claude-code) skills and mods. Each one works in any repo and depends on nothing outside its own folder.
+
+- **Skills** (`skills/`): instructions Claude loads for a kind of task. All ship in one plugin, `gup-abhi-skills`.
+- **Mods** (`mods/`): hooks modules that change Claude Code's behaviour. Each mod is its own plugin, so you install only the ones you want.
 
 ## Skills
 
@@ -8,38 +11,53 @@ Standalone [Claude Code](https://claude.com/claude-code) skills. Each skill work
 |---|---|
 | [code-review-everything](skills/code-review-everything/SKILL.md) | Reviews a diff or PR through every lens the change needs (spec, standards, breaker, cross-file, tests, design, simplicity, performance, privacy and security, UI, native), one subagent per lens picked from the diff, then verifies each finding and returns one list. |
 
+## Mods
+
+| Mod | What it does |
+|---|---|
+| [terse](mods/terse/hooks/register.ts) | Adds a telegraphic-reply rule to every prompt: no full sentences, fragments and symbols, at most ~5 lines. |
+
 ## Install
 
-As a plugin (all skills, updates through `/plugin`), inside Claude Code:
+Inside Claude Code:
 
 ```
-/plugin install gup-abhi-skills --marketplace gup-abhi/skills
+/plugin install gup-abhi-skills --marketplace gup-abhi/skills-and-mods
+/plugin install terse --marketplace gup-abhi/skills-and-mods
 ```
 
 Where `/plugin` isn't available (for example the VS Code extension), use the CLI from any terminal:
 
 ```bash
-claude plugin marketplace add gup-abhi/skills
+claude plugin marketplace add gup-abhi/skills-and-mods
 claude plugin install gup-abhi-skills@gup-abhi
+claude plugin install terse@gup-abhi
 ```
 
 Skills then run as `/gup-abhi-skills:<skill-name>`, for example `/gup-abhi-skills:code-review-everything`.
 
-Or by hand: clone once, then link the skills you want into your personal skills folder:
+Or, for skills only, by hand: clone once, then link the skills you want into your personal skills folder:
 
 ```bash
-git clone https://github.com/gup-abhi/skills.git ~/skills
-ln -s ~/skills/skills/code-review-everything ~/.claude/skills/code-review-everything
+git clone https://github.com/gup-abhi/skills-and-mods.git ~/skills-and-mods
+ln -s ~/skills-and-mods/skills/code-review-everything ~/.claude/skills/code-review-everything
 ```
 
-To use a skill in one project only, link it into that project's `.claude/skills/` instead. Run `git pull` in `~/skills` to update.
+To use a skill in one project only, link it into that project's `.claude/skills/` instead. Run `git pull` in `~/skills-and-mods` to update.
 
 ## Adding a skill
 
 1. Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter. Extra files the skill needs go in the same folder.
 2. Keep it standalone: no references to other skills, project-specific agents, files or branches.
-3. Add a row to the table above.
+3. Add a row to the Skills table.
 4. Bump `version` in `.claude-plugin/plugin.json` so plugin users get the update.
+
+## Adding a mod
+
+1. Create `mods/<mod-name>/` with `.claude-plugin/plugin.json`, `hooks/hooks.json` (`{ "modules": ["./register.ts"] }`) and `hooks/register.ts`.
+2. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./mods/<mod-name>"`.
+3. Add a row to the Mods table.
+4. Run `claude plugin validate mods/<mod-name>`. Bump the mod's own `version` on each change.
 
 ## License
 
