@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "gup-abhi",
-  "description": "Standalone Claude Code skills.",
+  "description": "Standalone Claude Code skills and mods.",
   "owner": {
     "name": "Abhishek",
     "url": "https://github.com/gup-abhi"
@@ -12,6 +12,12 @@
       "description": "Standalone Claude Code skills, starting with code-review-everything.",
       "source": "./",
       "category": "development"
+    },
+    {
+      "name": "terse",
+      "description": "Telegraphic replies: adds a no-full-sentences rule to every prompt.",
+      "source": "./mods/terse",
+      "category": "productivity"
     }
   ]
 }
