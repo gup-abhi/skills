@@ -18,6 +18,12 @@
       "description": "Telegraphic replies: adds a no-full-sentences rule to every prompt.",
       "source": "./mods/terse",
       "category": "productivity"
+    },
+    {
+      "name": "compact-at-200k",
+      "description": "Context meter in the status line; runs /compact once the context holds 200k tokens.",
+      "source": "./mods/compact-at-200k",
+      "category": "productivity"
     }
   ]
 }
