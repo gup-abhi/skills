@@ -24,6 +24,12 @@
       "description": "Context meter in the status line; runs /compact once the context holds 200k tokens.",
       "source": "./mods/compact-at-200k",
       "category": "productivity"
+    },
+    {
+      "name": "subagents",
+      "description": "Show/Hide button above the prompt toggling a pane of this session's subagents; click a row to open its transcript.",
+      "source": "./mods/subagents",
+      "category": "productivity"
     }
   ]
 }

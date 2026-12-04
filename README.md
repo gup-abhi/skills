@@ -17,6 +17,7 @@ Standalone [Claude Code](https://claude.com/claude-code) skills and mods. Each o
 |---|---|
 | [terse](mods/terse/hooks/register.ts) | Adds a telegraphic-reply rule to every prompt, with a short reminder after each tool call: no full sentences, fragments and symbols, at most ~5 lines. |
 | [compact-at-200k](mods/compact-at-200k/hooks/register.ts) | Shows a context meter in the status line and runs `/compact` once the context holds 200k tokens. It acts between turns, so a long turn can pass 200k before it compacts. |
+| [subagents](mods/subagents/hooks/register.tsx) | Adds a Show/Hide subagents button above the prompt that toggles a pane listing this session's subagents: status, type, task, tokens and age, refreshed every 2s. Click a row to open that agent's transcript; `/subagents` opens the pane too. |
 
 ## Install
 
@@ -26,6 +27,7 @@ Inside Claude Code:
 /plugin install gup-abhi-skills --marketplace gup-abhi/skills-and-mods
 /plugin install terse --marketplace gup-abhi/skills-and-mods
 /plugin install compact-at-200k --marketplace gup-abhi/skills-and-mods
+/plugin install subagents --marketplace gup-abhi/skills-and-mods
 ```
 
 Where `/plugin` isn't available (for example the VS Code extension), use the CLI from any terminal:
@@ -35,6 +37,7 @@ claude plugin marketplace add gup-abhi/skills-and-mods
 claude plugin install gup-abhi-skills@gup-abhi
 claude plugin install terse@gup-abhi
 claude plugin install compact-at-200k@gup-abhi
+claude plugin install subagents@gup-abhi
 ```
 
 Skills then run as `/gup-abhi-skills:<skill-name>`, for example `/gup-abhi-skills:code-review-everything`.
