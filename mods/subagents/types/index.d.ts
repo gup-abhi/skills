@@ -10,6 +10,6 @@ export type AgentRow = {
 
 declare module 'claude-code' {
   interface PluginState {
-    subagents: { agents: Shaped<AgentRow[]>; now: number; isOpen: boolean }
+    subagents: { agents: Shaped<AgentRow[]>; now: number; isOpen: boolean; expanded: string }
   }
 }
