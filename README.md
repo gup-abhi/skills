@@ -17,7 +17,7 @@ Standalone [Claude Code](https://claude.com/claude-code) skills and mods. Each o
 |---|---|
 | [terse](mods/terse/hooks/register.ts) | Adds a telegraphic-reply rule to every prompt, with a short reminder after each tool call: no full sentences, fragments and symbols, at most ~5 lines. |
 | [compact-at-200k](mods/compact-at-200k/hooks/register.ts) | Shows a context meter in the status line and runs `/compact` once the context holds 200k tokens. It acts between turns, so a long turn can pass 200k before it compacts. |
-| [subagents](mods/subagents/hooks/register.tsx) | Adds a Show/Hide subagents button above the prompt that toggles a pane listing this session's subagents: status, type, task, tokens and age, refreshed every 2s. Click a row to open that agent's transcript; `/subagents` opens the pane too. |
+| [subagents](mods/subagents/hooks/register.tsx) | Adds a Show/Hide subagents button above the prompt that toggles a pane listing this session's subagents: status, type, task, tokens and age, refreshed every 2s. Click a row to expand that agent's last 12 messages and tool calls in place, again to collapse; `/subagents` opens the pane too. |
 
 ## Install
 

@@ -27,7 +27,7 @@
     },
     {
       "name": "subagents",
-      "description": "Show/Hide button above the prompt toggling a pane of this session's subagents; click a row to open its transcript.",
+      "description": "Show/Hide button above the prompt toggling a pane of this session's subagents; click a row to expand its recent messages.",
       "source": "./mods/subagents",
       "category": "productivity"
     }
