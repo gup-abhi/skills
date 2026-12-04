@@ -8,6 +8,9 @@ const agents = atom({ plugin: 'subagents', key: 'agents' } as const, [], { shape
 const now = atom({ plugin: 'subagents', key: 'now' } as const, 0)
 const isOpen = atom({ plugin: 'subagents', key: 'isOpen' } as const, false)
 
+const expanded = atom({ plugin: 'subagents', key: 'expanded' } as const, '')
+const SHOWN_MESSAGES = 12
+
 const ICON: Record<string, string> = {
   pending: '…', running: '▶', waiting: '⏸', idle: '○', completed: '✓', failed: '✗', killed: '■',
 }
@@ -94,29 +97,47 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Text, Button } = $.ui.resolve(e)
-    const open = async (agentId?: string) => {
-      const r = await $.ui.view(agentId ? { agentId } : {})
-      if ('deny' in r && r.deny) void $.ui.toast(`Can't open: ${r.deny}`)
-    }
     const list = await read($, agents)
+    const openId = await read($, expanded)
     const t = (await read($, now)) || Date.now()
     const live = list.filter(a => ACTIVE.has(a.status))
     const done = list.filter(a => !ACTIVE.has(a.status))
     const room = Math.max(1, (e.viewport?.rows ?? 24) - 5)
     const shown = [...live, ...done.slice().reverse()].slice(0, room)
+    const width = Math.max(20, (e.props.bodyColumns ?? 80) - 4)
+    const clip = (text: string) => {
+      const one = text.replace(/\s+/g, ' ').trim()
+      return one.length > width ? `${one.slice(0, width - 1)}…` : one
+    }
+    // Read in the drawing: the 2s poll rewrites `agents`, which redraws this and refreshes it.
+    const found = openId ? await $.session.messages({ agentId: openId, last: SHOWN_MESSAGES }) : []
+    const transcript = 'deny' in found
+      ? <Text dimColor>Transcript unavailable: {found.deny}</Text>
+      : found.length === 0
+        ? <Text dimColor>No messages yet.</Text>
+        : found.map((m, i) => (
+          <Box key={`m${i}`} flexDirection="column">
+            {m.text.trim() !== '' && (
+              <Text color={m.role === 'assistant' ? 'cyan' : undefined}>
+                {m.role === 'assistant' ? '◆ ' : '› '}{clip(m.text)}
+              </Text>
+            )}
+            {m.toolUses.map((u, j) => <Text key={`u${i}-${j}`} dimColor>  ⚙ {u.tool}</Text>)}
+          </Box>
+        ))
 
     return (
       <Box flexDirection="column">
-        <Box flexDirection="row" gap={1}>
-          <Text bold>{live.length} active · {done.length} finished</Text>
-          <Button key="main" label="main" onPress={() => open()} />
-        </Box>
+        <Text bold>{live.length} active · {done.length} finished</Text>
         {list.length === 0 && <Text dimColor>No subagents yet.</Text>}
         {shown.map(a => (
-          <Button key={a.id} plain onPress={() => open(a.id)}>
-            {ICON[a.status] ?? '?'} {a.parentId ? '  ↳ ' : ''}{a.type} · {a.description}{' '}
-            <Text dimColor>{kTok(a.tokenCount)} tok · {age(t - a.startTime)}</Text>
-          </Button>
+          <Box key={a.id} flexDirection="column">
+            <Button key={a.id} plain onPress={() => update($, expanded, id => (id === a.id ? '' : a.id))}>
+              {a.id === openId ? '▾' : '▸'} {ICON[a.status] ?? '?'} {a.parentId ? '↳ ' : ''}{a.type} · {a.description}{' '}
+              <Text dimColor>{kTok(a.tokenCount)} tok · {age(t - a.startTime)}</Text>
+            </Button>
+            {a.id === openId && <Box flexDirection="column" paddingLeft={2}>{transcript}</Box>}
+          </Box>
         ))}
       </Box>
     )
